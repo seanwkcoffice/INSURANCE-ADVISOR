@@ -89,7 +89,7 @@ MODEL = "claude-opus-4-7"
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _stream_to_console(client: anthropic.Anthropic, user_message: str, max_tokens: int = 2048) -> str:
+def _stream_to_console(client: anthropic.Anthropic, user_message: str, max_tokens: int = 8192) -> str:
     """Send a message and stream the response to stdout, returning the full text."""
     collected: list[str] = []
     with client.messages.stream(
@@ -123,7 +123,7 @@ def phase1_calendar(client: anthropic.Anthropic, focus_theme: str | None = None)
     msg = "Generate a Phase 1 seven-day content calendar in markdown table format."
     if focus_theme:
         msg += f" Centre the week around the theme: {focus_theme}."
-    return _stream_to_console(client, msg, max_tokens=3000)
+    return _stream_to_console(client, msg, max_tokens=16000)
 
 
 def phase2_caption(client: anthropic.Anthropic, topic: str) -> str:
@@ -144,7 +144,7 @@ def phase3a_image_prompt(client: anthropic.Anthropic, topic: str) -> str:
         f"to accompany a post about: "{topic}". "
         "Make it human-centric, warm, aspirational — no hospital scenes or fear-based imagery."
     )
-    return _stream_to_console(client, msg, max_tokens=512)
+    return _stream_to_console(client, msg, max_tokens=2048)
 
 
 def phase3b_video_script(client: anthropic.Anthropic, topic: str) -> str:
@@ -155,7 +155,7 @@ def phase3b_video_script(client: anthropic.Anthropic, topic: str) -> str:
         f"for Instagram Reels / TikTok about: "{topic}". "
         "Mark sections clearly as [HOOK], [VALUE], and [CTA]. Write for spoken delivery, not reading."
     )
-    return _stream_to_console(client, msg, max_tokens=512)
+    return _stream_to_console(client, msg, max_tokens=2048)
 
 
 # ---------------------------------------------------------------------------
